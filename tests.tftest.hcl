@@ -35,11 +35,8 @@ run "test_2" {
             key1-1-3-2 = "value1-1-3-2"
           }
         }
-        key1-2 = "value1-2"
-        key1-3 = {
-          key1-3-1 = "value1-3-1"
-          key1-3-2 = "value1-3-2"
-        }
+        key1-2 = {}
+        key1-3 = "value1-3"
       },
       {
         key1-1 = {

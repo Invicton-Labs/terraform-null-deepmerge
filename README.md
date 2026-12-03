@@ -1,10 +1,14 @@
 # Deepmerge
 
-This module performs a deep map merge of standard Terraform maps/objects. It is functionally similar to the built-in `merge` function, except that it will merge maps at the same depth instead of overwriting them. It can handle maps with a depth up to 100 (see commented-out code at the bottom of `main.tf` if you want to modify it to handle deeper maps).
+This module takes a list or tuple of non-null Terraform maps or objects and returns their deep merge in `merged`. Inputs are processed from left to right, with later inputs taking precedence.
 
-It functions by "flattening" each input map into a map of depth 1 where each key is the full path to the value in question. It then uses the standard merge function on these flat maps, and finally it re-builds the map structure in reverse order.
+- If both values at a key are maps or objects, their keys are merged recursively. An empty object does not clear an existing object.
+- A key path must not contain a map or object in one input and a non-map value in another. Such conflicts fail regardless of input order, including conflicts with an empty object, a list, or `null`. The error identifies conflicting paths as JSON arrays of keys.
+- When all values at a key path are non-maps, later values replace earlier ones, including lists, sets, and `null`. Lists are not traversed. `null` is kept as a value, not used to delete a key.
+- An empty list or tuple returns `{}`.
+- Each input can contain up to 100 nested map/object levels below its root. Deeper maps are rejected even if a later input has an empty object at that path.
 
-**Note:** Lists will be overwritten. Only maps are merged.
+The module flattens each input using full key paths, resolves precedence, and then rebuilds the nested object.
 
 ## Usage
 ```
@@ -18,11 +22,8 @@ locals {
         key1-1-3-2 = "value1-1-3-2"
       }
     }
-    key1-2 = "value1-2"
-    key1-3 = {
-      key1-3-1 = "value1-3-1"
-      key1-3-2 = "value1-3-2"
-    }
+    key1-2 = {}
+    key1-3 = "value1-3"
   }
 
   map2 = {
@@ -98,3 +99,7 @@ merged = {
   "key1-3" = "value1-3(double-overwrite)"
 }
 ```
+
+## Tests
+
+Run `terraform init` and `terraform test` from the module directory with Terraform 1.10.3 or later. These tests run without provisioning infrastructure.

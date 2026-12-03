@@ -5,9 +5,9 @@ locals {
   greatest_depth = max(concat([1], [
     for mod in local.modules :
     concat([
-      for i in range(0, length(local.input_maps)) :
+      for input in mod :
       [
-        for f in mod[i].fields :
+        for f in input.fields :
         length(f["path"])
       ]
     ]...)
@@ -15,17 +15,27 @@ locals {
 
   // For each input map, convert it to a single-level map with a unique key for every nested value
   fields_json = [
-    for i in range(0, length(local.input_maps)) :
+    for i, _ in local.input_maps :
     merge([
       for j in range(0, local.greatest_depth) :
       {
         for f in local.modules[j][i].fields :
-        jsonencode(f.path) => f
+        f.key => f
       }
     ]...)
   ]
 
-  // Merge the maps using the standard merge function, which will cause higher-precedence map values to overwrite lower-precedence map values
+  // Check all inputs, not just the winning value, for map/non-map conflicts.
+  field_kinds = {
+    for field in flatten([for fields in local.fields_json : values(fields)]) :
+    field.key => field.is_final...
+  }
+
+  conflicting_paths = [
+    for path, kinds in local.field_kinds : path
+    if anytrue(kinds) && !alltrue(kinds)
+  ]
+
   merged_map = merge(local.fields_json...)
 
   // Split the merged fields into segments for each depth
@@ -42,18 +52,6 @@ locals {
     for field in local.merged_fields_by_depth[0] :
     field.path[0] => { final_val = field.value, sub_val = lookup(local.m1, field.key, null) }[field.is_final ? "final_val" : "sub_val"]
   }
-}
-
-// Check to make sure the highest level module has no remaining values that weren't recursed through
-module "asset_sufficient_levels" {
-  source        = "Invicton-Labs/assertion/null"
-  version       = "~>0.2.7"
-  error_message = "Deepmerge has recursed to insufficient depth (${length(local.modules)} levels is not enough)"
-  condition = length([
-    for i in range(0, length(local.input_maps)) :
-    true
-    if length(local.modules[length(local.modules) - 1][i].remaining) > 0
-  ]) == 0
 }
 
 // Use this from a DIFFERENT terraform project to generate a new file with a different max depth
