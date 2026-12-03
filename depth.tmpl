@@ -1,56 +1,65 @@
+// Generated from depth.tmpl; regenerate instead of editing by hand.
 locals {
+    // Supported nesting depth below each input root.
+    max_depth = ${max_depth}
+
+    // Stage 0 input: one item per input map, in input order.
     mod0toparse = [
-        for input_map in local.input_maps:
-        [{
-            path = [], 
-            value = input_map
-        }]
-    ]
-%{ for depth in range(0, max_depth + 1) ~}
-    mod${depth} = [
-        for map_idx, _ in local.input_maps:
+        for input_map in var.maps:
         {
-            fields = concat([], [
-                for item in ${depth == 0 ? "local.mod${depth}toparse[map_idx]" : "local.mod${depth - 1}[map_idx].remaining"}:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in ${depth == 0 ? "local.mod${depth}toparse[map_idx]" : "local.mod${depth - 1}[map_idx].remaining"}:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
+            path = [],
+            value = input_map
         }
     ]
+%{ for depth in range(0, max_depth + 1) ~}
+    // Stage ${depth}: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod${depth} = {
+        fields = flatten([
+            for item in ${depth == 0 ? "local.mod0toparse" : "local.mod${depth - 1}.remaining"}:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in ${depth == 0 ? "local.mod0toparse" : "local.mod${depth - 1}.remaining"}:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
 %{ endfor ~}
 
-    modules = [
+    // Every flattened field from every stage, in stage order.
+    all_fields = concat(
 %{ for depth in range(0, max_depth + 1) ~}
-        local.mod${depth},
+        local.mod${depth}.fields,
 %{ endfor ~}
-    ]
+    )
+
+    // Maps left at the final stage are deeper than the supported limit.
+    unprocessed_maps = local.mod${max_depth}.remaining
 
     m${max_depth + 1} = {}
+    // Layers use try() with direct indexing instead of lookup(): lookup() unifies every attribute type of these
+    // heterogeneous objects with its default, which costs seconds per layer on large inputs.
 %{ for depth in range(max_depth, 0, -1) ~}
+    // Rebuild every map at path depth ${depth} from its children using the parent index.
     m${depth} = {
-        for field in lookup(local.merged_fields_by_depth, ${depth - 1}, {}):
+        for field in try(local.merged_fields_by_depth["${depth - 1}"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, ${depth}, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m${depth + 1}, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m${depth + 1}[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
 %{ endfor ~}

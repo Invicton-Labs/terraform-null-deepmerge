@@ -1,3743 +1,3552 @@
+// Generated from depth.tmpl; regenerate instead of editing by hand.
 locals {
-    mod0toparse = [
-        for input_map in local.input_maps:
-        [{
-            path = [], 
-            value = input_map
-        }]
-    ]
-    mod0 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod0toparse[map_idx]:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod0toparse[map_idx]:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod1 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod0[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod0[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod2 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod1[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod1[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod3 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod2[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod2[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod4 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod3[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod3[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod5 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod4[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod4[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod6 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod5[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod5[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod7 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod6[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod6[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod8 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod7[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod7[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod9 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod8[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod8[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod10 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod9[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod9[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod11 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod10[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod10[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod12 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod11[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod11[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod13 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod12[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod12[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod14 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod13[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod13[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod15 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod14[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod14[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod16 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod15[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod15[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod17 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod16[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod16[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod18 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod17[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod17[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod19 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod18[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod18[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod20 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod19[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod19[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod21 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod20[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod20[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod22 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod21[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod21[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod23 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod22[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod22[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod24 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod23[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod23[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod25 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod24[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod24[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod26 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod25[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod25[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod27 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod26[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod26[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod28 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod27[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod27[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod29 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod28[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod28[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod30 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod29[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod29[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod31 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod30[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod30[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod32 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod31[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod31[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod33 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod32[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod32[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod34 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod33[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod33[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod35 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod34[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod34[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod36 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod35[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod35[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod37 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod36[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod36[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod38 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod37[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod37[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod39 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod38[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod38[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod40 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod39[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod39[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod41 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod40[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod40[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod42 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod41[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod41[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod43 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod42[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod42[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod44 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod43[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod43[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod45 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod44[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod44[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod46 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod45[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod45[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod47 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod46[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod46[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod48 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod47[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod47[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod49 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod48[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod48[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod50 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod49[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod49[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod51 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod50[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod50[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod52 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod51[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod51[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod53 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod52[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod52[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod54 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod53[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod53[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod55 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod54[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod54[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod56 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod55[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod55[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod57 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod56[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod56[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod58 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod57[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod57[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod59 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod58[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod58[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod60 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod59[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod59[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod61 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod60[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod60[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod62 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod61[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod61[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod63 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod62[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod62[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod64 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod63[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod63[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod65 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod64[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod64[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod66 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod65[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod65[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod67 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod66[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod66[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod68 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod67[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod67[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod69 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod68[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod68[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod70 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod69[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod69[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod71 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod70[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod70[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod72 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod71[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod71[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod73 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod72[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod72[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod74 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod73[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod73[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod75 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod74[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod74[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod76 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod75[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod75[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod77 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod76[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod76[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod78 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod77[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod77[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod79 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod78[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod78[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod80 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod79[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod79[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod81 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod80[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod80[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod82 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod81[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod81[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod83 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod82[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod82[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod84 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod83[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod83[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod85 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod84[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod84[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod86 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod85[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod85[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod87 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod86[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod86[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod88 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod87[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod87[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod89 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod88[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod88[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod90 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod89[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod89[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod91 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod90[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod90[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod92 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod91[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod91[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod93 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod92[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod92[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod94 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod93[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod93[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod95 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod94[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod94[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod96 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod95[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod95[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod97 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod96[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod96[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod98 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod97[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod97[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod99 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod98[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod98[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
-    mod100 = [
-        for map_idx, _ in local.input_maps:
-        {
-            fields = concat([], [
-                for item in local.mod99[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        key = jsonencode(concat(item["path"], [key])),
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key],
-                        is_final = item["value"][key] == null || !can(keys(item["value"][key]))
-                    }
-                ]
-            ]...)
-            remaining = concat([], [
-                for item in local.mod99[map_idx].remaining:
-                [
-                    for key in keys(item["value"]):
-                    {
-                        path = concat(item["path"], [key]),
-                        value = item["value"][key]
-                    }
-                    if item["value"][key] != null && can(keys(item["value"][key]))
-                ]
-            ]...)
-        }
-    ]
+    // Supported nesting depth below each input root.
+    max_depth = 100
 
-    modules = [
-        local.mod0,
-        local.mod1,
-        local.mod2,
-        local.mod3,
-        local.mod4,
-        local.mod5,
-        local.mod6,
-        local.mod7,
-        local.mod8,
-        local.mod9,
-        local.mod10,
-        local.mod11,
-        local.mod12,
-        local.mod13,
-        local.mod14,
-        local.mod15,
-        local.mod16,
-        local.mod17,
-        local.mod18,
-        local.mod19,
-        local.mod20,
-        local.mod21,
-        local.mod22,
-        local.mod23,
-        local.mod24,
-        local.mod25,
-        local.mod26,
-        local.mod27,
-        local.mod28,
-        local.mod29,
-        local.mod30,
-        local.mod31,
-        local.mod32,
-        local.mod33,
-        local.mod34,
-        local.mod35,
-        local.mod36,
-        local.mod37,
-        local.mod38,
-        local.mod39,
-        local.mod40,
-        local.mod41,
-        local.mod42,
-        local.mod43,
-        local.mod44,
-        local.mod45,
-        local.mod46,
-        local.mod47,
-        local.mod48,
-        local.mod49,
-        local.mod50,
-        local.mod51,
-        local.mod52,
-        local.mod53,
-        local.mod54,
-        local.mod55,
-        local.mod56,
-        local.mod57,
-        local.mod58,
-        local.mod59,
-        local.mod60,
-        local.mod61,
-        local.mod62,
-        local.mod63,
-        local.mod64,
-        local.mod65,
-        local.mod66,
-        local.mod67,
-        local.mod68,
-        local.mod69,
-        local.mod70,
-        local.mod71,
-        local.mod72,
-        local.mod73,
-        local.mod74,
-        local.mod75,
-        local.mod76,
-        local.mod77,
-        local.mod78,
-        local.mod79,
-        local.mod80,
-        local.mod81,
-        local.mod82,
-        local.mod83,
-        local.mod84,
-        local.mod85,
-        local.mod86,
-        local.mod87,
-        local.mod88,
-        local.mod89,
-        local.mod90,
-        local.mod91,
-        local.mod92,
-        local.mod93,
-        local.mod94,
-        local.mod95,
-        local.mod96,
-        local.mod97,
-        local.mod98,
-        local.mod99,
-        local.mod100,
+    // Stage 0 input: one item per input map, in input order.
+    mod0toparse = [
+        for input_map in var.maps:
+        {
+            path = [],
+            value = input_map
+        }
     ]
+    // Stage 0: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod0 = {
+        fields = flatten([
+            for item in local.mod0toparse:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod0toparse:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 1: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod1 = {
+        fields = flatten([
+            for item in local.mod0.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod0.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 2: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod2 = {
+        fields = flatten([
+            for item in local.mod1.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod1.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 3: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod3 = {
+        fields = flatten([
+            for item in local.mod2.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod2.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 4: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod4 = {
+        fields = flatten([
+            for item in local.mod3.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod3.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 5: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod5 = {
+        fields = flatten([
+            for item in local.mod4.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod4.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 6: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod6 = {
+        fields = flatten([
+            for item in local.mod5.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod5.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 7: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod7 = {
+        fields = flatten([
+            for item in local.mod6.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod6.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 8: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod8 = {
+        fields = flatten([
+            for item in local.mod7.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod7.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 9: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod9 = {
+        fields = flatten([
+            for item in local.mod8.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod8.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 10: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod10 = {
+        fields = flatten([
+            for item in local.mod9.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod9.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 11: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod11 = {
+        fields = flatten([
+            for item in local.mod10.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod10.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 12: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod12 = {
+        fields = flatten([
+            for item in local.mod11.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod11.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 13: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod13 = {
+        fields = flatten([
+            for item in local.mod12.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod12.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 14: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod14 = {
+        fields = flatten([
+            for item in local.mod13.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod13.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 15: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod15 = {
+        fields = flatten([
+            for item in local.mod14.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod14.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 16: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod16 = {
+        fields = flatten([
+            for item in local.mod15.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod15.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 17: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod17 = {
+        fields = flatten([
+            for item in local.mod16.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod16.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 18: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod18 = {
+        fields = flatten([
+            for item in local.mod17.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod17.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 19: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod19 = {
+        fields = flatten([
+            for item in local.mod18.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod18.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 20: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod20 = {
+        fields = flatten([
+            for item in local.mod19.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod19.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 21: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod21 = {
+        fields = flatten([
+            for item in local.mod20.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod20.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 22: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod22 = {
+        fields = flatten([
+            for item in local.mod21.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod21.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 23: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod23 = {
+        fields = flatten([
+            for item in local.mod22.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod22.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 24: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod24 = {
+        fields = flatten([
+            for item in local.mod23.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod23.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 25: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod25 = {
+        fields = flatten([
+            for item in local.mod24.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod24.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 26: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod26 = {
+        fields = flatten([
+            for item in local.mod25.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod25.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 27: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod27 = {
+        fields = flatten([
+            for item in local.mod26.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod26.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 28: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod28 = {
+        fields = flatten([
+            for item in local.mod27.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod27.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 29: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod29 = {
+        fields = flatten([
+            for item in local.mod28.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod28.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 30: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod30 = {
+        fields = flatten([
+            for item in local.mod29.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod29.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 31: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod31 = {
+        fields = flatten([
+            for item in local.mod30.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod30.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 32: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod32 = {
+        fields = flatten([
+            for item in local.mod31.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod31.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 33: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod33 = {
+        fields = flatten([
+            for item in local.mod32.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod32.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 34: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod34 = {
+        fields = flatten([
+            for item in local.mod33.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod33.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 35: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod35 = {
+        fields = flatten([
+            for item in local.mod34.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod34.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 36: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod36 = {
+        fields = flatten([
+            for item in local.mod35.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod35.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 37: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod37 = {
+        fields = flatten([
+            for item in local.mod36.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod36.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 38: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod38 = {
+        fields = flatten([
+            for item in local.mod37.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod37.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 39: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod39 = {
+        fields = flatten([
+            for item in local.mod38.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod38.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 40: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod40 = {
+        fields = flatten([
+            for item in local.mod39.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod39.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 41: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod41 = {
+        fields = flatten([
+            for item in local.mod40.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod40.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 42: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod42 = {
+        fields = flatten([
+            for item in local.mod41.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod41.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 43: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod43 = {
+        fields = flatten([
+            for item in local.mod42.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod42.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 44: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod44 = {
+        fields = flatten([
+            for item in local.mod43.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod43.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 45: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod45 = {
+        fields = flatten([
+            for item in local.mod44.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod44.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 46: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod46 = {
+        fields = flatten([
+            for item in local.mod45.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod45.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 47: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod47 = {
+        fields = flatten([
+            for item in local.mod46.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod46.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 48: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod48 = {
+        fields = flatten([
+            for item in local.mod47.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod47.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 49: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod49 = {
+        fields = flatten([
+            for item in local.mod48.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod48.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 50: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod50 = {
+        fields = flatten([
+            for item in local.mod49.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod49.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 51: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod51 = {
+        fields = flatten([
+            for item in local.mod50.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod50.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 52: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod52 = {
+        fields = flatten([
+            for item in local.mod51.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod51.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 53: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod53 = {
+        fields = flatten([
+            for item in local.mod52.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod52.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 54: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod54 = {
+        fields = flatten([
+            for item in local.mod53.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod53.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 55: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod55 = {
+        fields = flatten([
+            for item in local.mod54.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod54.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 56: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod56 = {
+        fields = flatten([
+            for item in local.mod55.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod55.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 57: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod57 = {
+        fields = flatten([
+            for item in local.mod56.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod56.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 58: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod58 = {
+        fields = flatten([
+            for item in local.mod57.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod57.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 59: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod59 = {
+        fields = flatten([
+            for item in local.mod58.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod58.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 60: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod60 = {
+        fields = flatten([
+            for item in local.mod59.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod59.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 61: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod61 = {
+        fields = flatten([
+            for item in local.mod60.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod60.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 62: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod62 = {
+        fields = flatten([
+            for item in local.mod61.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod61.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 63: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod63 = {
+        fields = flatten([
+            for item in local.mod62.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod62.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 64: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod64 = {
+        fields = flatten([
+            for item in local.mod63.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod63.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 65: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod65 = {
+        fields = flatten([
+            for item in local.mod64.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod64.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 66: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod66 = {
+        fields = flatten([
+            for item in local.mod65.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod65.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 67: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod67 = {
+        fields = flatten([
+            for item in local.mod66.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod66.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 68: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod68 = {
+        fields = flatten([
+            for item in local.mod67.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod67.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 69: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod69 = {
+        fields = flatten([
+            for item in local.mod68.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod68.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 70: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod70 = {
+        fields = flatten([
+            for item in local.mod69.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod69.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 71: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod71 = {
+        fields = flatten([
+            for item in local.mod70.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod70.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 72: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod72 = {
+        fields = flatten([
+            for item in local.mod71.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod71.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 73: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod73 = {
+        fields = flatten([
+            for item in local.mod72.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod72.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 74: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod74 = {
+        fields = flatten([
+            for item in local.mod73.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod73.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 75: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod75 = {
+        fields = flatten([
+            for item in local.mod74.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod74.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 76: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod76 = {
+        fields = flatten([
+            for item in local.mod75.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod75.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 77: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod77 = {
+        fields = flatten([
+            for item in local.mod76.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod76.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 78: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod78 = {
+        fields = flatten([
+            for item in local.mod77.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod77.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 79: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod79 = {
+        fields = flatten([
+            for item in local.mod78.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod78.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 80: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod80 = {
+        fields = flatten([
+            for item in local.mod79.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod79.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 81: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod81 = {
+        fields = flatten([
+            for item in local.mod80.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod80.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 82: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod82 = {
+        fields = flatten([
+            for item in local.mod81.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod81.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 83: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod83 = {
+        fields = flatten([
+            for item in local.mod82.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod82.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 84: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod84 = {
+        fields = flatten([
+            for item in local.mod83.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod83.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 85: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod85 = {
+        fields = flatten([
+            for item in local.mod84.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod84.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 86: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod86 = {
+        fields = flatten([
+            for item in local.mod85.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod85.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 87: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod87 = {
+        fields = flatten([
+            for item in local.mod86.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod86.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 88: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod88 = {
+        fields = flatten([
+            for item in local.mod87.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod87.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 89: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod89 = {
+        fields = flatten([
+            for item in local.mod88.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod88.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 90: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod90 = {
+        fields = flatten([
+            for item in local.mod89.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod89.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 91: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod91 = {
+        fields = flatten([
+            for item in local.mod90.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod90.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 92: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod92 = {
+        fields = flatten([
+            for item in local.mod91.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod91.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 93: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod93 = {
+        fields = flatten([
+            for item in local.mod92.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod92.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 94: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod94 = {
+        fields = flatten([
+            for item in local.mod93.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod93.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 95: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod95 = {
+        fields = flatten([
+            for item in local.mod94.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod94.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 96: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod96 = {
+        fields = flatten([
+            for item in local.mod95.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod95.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 97: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod97 = {
+        fields = flatten([
+            for item in local.mod96.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod96.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 98: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod98 = {
+        fields = flatten([
+            for item in local.mod97.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod97.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 99: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod99 = {
+        fields = flatten([
+            for item in local.mod98.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod98.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+    // Stage 100: one flat list of fields across all inputs. Items stay in input order, so later inputs follow earlier ones for every path.
+    mod100 = {
+        fields = flatten([
+            for item in local.mod99.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    key = jsonencode(concat(item["path"], [key])),
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key],
+                    is_final = item["value"][key] == null || !can(keys(item["value"][key]))
+                }
+            ]
+        ])
+        remaining = flatten([
+            for item in local.mod99.remaining:
+            [
+                for key in keys(item["value"]):
+                {
+                    path = concat(item["path"], [key]),
+                    value = item["value"][key]
+                }
+                if item["value"][key] != null && can(keys(item["value"][key]))
+            ]
+        ])
+    }
+
+    // Every flattened field from every stage, in stage order.
+    all_fields = concat(
+        local.mod0.fields,
+        local.mod1.fields,
+        local.mod2.fields,
+        local.mod3.fields,
+        local.mod4.fields,
+        local.mod5.fields,
+        local.mod6.fields,
+        local.mod7.fields,
+        local.mod8.fields,
+        local.mod9.fields,
+        local.mod10.fields,
+        local.mod11.fields,
+        local.mod12.fields,
+        local.mod13.fields,
+        local.mod14.fields,
+        local.mod15.fields,
+        local.mod16.fields,
+        local.mod17.fields,
+        local.mod18.fields,
+        local.mod19.fields,
+        local.mod20.fields,
+        local.mod21.fields,
+        local.mod22.fields,
+        local.mod23.fields,
+        local.mod24.fields,
+        local.mod25.fields,
+        local.mod26.fields,
+        local.mod27.fields,
+        local.mod28.fields,
+        local.mod29.fields,
+        local.mod30.fields,
+        local.mod31.fields,
+        local.mod32.fields,
+        local.mod33.fields,
+        local.mod34.fields,
+        local.mod35.fields,
+        local.mod36.fields,
+        local.mod37.fields,
+        local.mod38.fields,
+        local.mod39.fields,
+        local.mod40.fields,
+        local.mod41.fields,
+        local.mod42.fields,
+        local.mod43.fields,
+        local.mod44.fields,
+        local.mod45.fields,
+        local.mod46.fields,
+        local.mod47.fields,
+        local.mod48.fields,
+        local.mod49.fields,
+        local.mod50.fields,
+        local.mod51.fields,
+        local.mod52.fields,
+        local.mod53.fields,
+        local.mod54.fields,
+        local.mod55.fields,
+        local.mod56.fields,
+        local.mod57.fields,
+        local.mod58.fields,
+        local.mod59.fields,
+        local.mod60.fields,
+        local.mod61.fields,
+        local.mod62.fields,
+        local.mod63.fields,
+        local.mod64.fields,
+        local.mod65.fields,
+        local.mod66.fields,
+        local.mod67.fields,
+        local.mod68.fields,
+        local.mod69.fields,
+        local.mod70.fields,
+        local.mod71.fields,
+        local.mod72.fields,
+        local.mod73.fields,
+        local.mod74.fields,
+        local.mod75.fields,
+        local.mod76.fields,
+        local.mod77.fields,
+        local.mod78.fields,
+        local.mod79.fields,
+        local.mod80.fields,
+        local.mod81.fields,
+        local.mod82.fields,
+        local.mod83.fields,
+        local.mod84.fields,
+        local.mod85.fields,
+        local.mod86.fields,
+        local.mod87.fields,
+        local.mod88.fields,
+        local.mod89.fields,
+        local.mod90.fields,
+        local.mod91.fields,
+        local.mod92.fields,
+        local.mod93.fields,
+        local.mod94.fields,
+        local.mod95.fields,
+        local.mod96.fields,
+        local.mod97.fields,
+        local.mod98.fields,
+        local.mod99.fields,
+        local.mod100.fields,
+    )
+
+    // Maps left at the final stage are deeper than the supported limit.
+    unprocessed_maps = local.mod100.remaining
 
     m101 = {}
+    // Layers use try() with direct indexing instead of lookup(): lookup() unifies every attribute type of these
+    // heterogeneous objects with its default, which costs seconds per layer on large inputs.
+    // Rebuild every map at path depth 100 from its children using the parent index.
     m100 = {
-        for field in lookup(local.merged_fields_by_depth, 99, {}):
+        for field in try(local.merged_fields_by_depth["99"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 100, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m101, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m101[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 99 from its children using the parent index.
     m99 = {
-        for field in lookup(local.merged_fields_by_depth, 98, {}):
+        for field in try(local.merged_fields_by_depth["98"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 99, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m100, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m100[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 98 from its children using the parent index.
     m98 = {
-        for field in lookup(local.merged_fields_by_depth, 97, {}):
+        for field in try(local.merged_fields_by_depth["97"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 98, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m99, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m99[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 97 from its children using the parent index.
     m97 = {
-        for field in lookup(local.merged_fields_by_depth, 96, {}):
+        for field in try(local.merged_fields_by_depth["96"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 97, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m98, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m98[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 96 from its children using the parent index.
     m96 = {
-        for field in lookup(local.merged_fields_by_depth, 95, {}):
+        for field in try(local.merged_fields_by_depth["95"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 96, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m97, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m97[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 95 from its children using the parent index.
     m95 = {
-        for field in lookup(local.merged_fields_by_depth, 94, {}):
+        for field in try(local.merged_fields_by_depth["94"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 95, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m96, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m96[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 94 from its children using the parent index.
     m94 = {
-        for field in lookup(local.merged_fields_by_depth, 93, {}):
+        for field in try(local.merged_fields_by_depth["93"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 94, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m95, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m95[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 93 from its children using the parent index.
     m93 = {
-        for field in lookup(local.merged_fields_by_depth, 92, {}):
+        for field in try(local.merged_fields_by_depth["92"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 93, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m94, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m94[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 92 from its children using the parent index.
     m92 = {
-        for field in lookup(local.merged_fields_by_depth, 91, {}):
+        for field in try(local.merged_fields_by_depth["91"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 92, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m93, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m93[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 91 from its children using the parent index.
     m91 = {
-        for field in lookup(local.merged_fields_by_depth, 90, {}):
+        for field in try(local.merged_fields_by_depth["90"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 91, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m92, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m92[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 90 from its children using the parent index.
     m90 = {
-        for field in lookup(local.merged_fields_by_depth, 89, {}):
+        for field in try(local.merged_fields_by_depth["89"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 90, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m91, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m91[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 89 from its children using the parent index.
     m89 = {
-        for field in lookup(local.merged_fields_by_depth, 88, {}):
+        for field in try(local.merged_fields_by_depth["88"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 89, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m90, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m90[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 88 from its children using the parent index.
     m88 = {
-        for field in lookup(local.merged_fields_by_depth, 87, {}):
+        for field in try(local.merged_fields_by_depth["87"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 88, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m89, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m89[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 87 from its children using the parent index.
     m87 = {
-        for field in lookup(local.merged_fields_by_depth, 86, {}):
+        for field in try(local.merged_fields_by_depth["86"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 87, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m88, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m88[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 86 from its children using the parent index.
     m86 = {
-        for field in lookup(local.merged_fields_by_depth, 85, {}):
+        for field in try(local.merged_fields_by_depth["85"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 86, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m87, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m87[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 85 from its children using the parent index.
     m85 = {
-        for field in lookup(local.merged_fields_by_depth, 84, {}):
+        for field in try(local.merged_fields_by_depth["84"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 85, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m86, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m86[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 84 from its children using the parent index.
     m84 = {
-        for field in lookup(local.merged_fields_by_depth, 83, {}):
+        for field in try(local.merged_fields_by_depth["83"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 84, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m85, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m85[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 83 from its children using the parent index.
     m83 = {
-        for field in lookup(local.merged_fields_by_depth, 82, {}):
+        for field in try(local.merged_fields_by_depth["82"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 83, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m84, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m84[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 82 from its children using the parent index.
     m82 = {
-        for field in lookup(local.merged_fields_by_depth, 81, {}):
+        for field in try(local.merged_fields_by_depth["81"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 82, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m83, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m83[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 81 from its children using the parent index.
     m81 = {
-        for field in lookup(local.merged_fields_by_depth, 80, {}):
+        for field in try(local.merged_fields_by_depth["80"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 81, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m82, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m82[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 80 from its children using the parent index.
     m80 = {
-        for field in lookup(local.merged_fields_by_depth, 79, {}):
+        for field in try(local.merged_fields_by_depth["79"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 80, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m81, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m81[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 79 from its children using the parent index.
     m79 = {
-        for field in lookup(local.merged_fields_by_depth, 78, {}):
+        for field in try(local.merged_fields_by_depth["78"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 79, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m80, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m80[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 78 from its children using the parent index.
     m78 = {
-        for field in lookup(local.merged_fields_by_depth, 77, {}):
+        for field in try(local.merged_fields_by_depth["77"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 78, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m79, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m79[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 77 from its children using the parent index.
     m77 = {
-        for field in lookup(local.merged_fields_by_depth, 76, {}):
+        for field in try(local.merged_fields_by_depth["76"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 77, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m78, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m78[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 76 from its children using the parent index.
     m76 = {
-        for field in lookup(local.merged_fields_by_depth, 75, {}):
+        for field in try(local.merged_fields_by_depth["75"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 76, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m77, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m77[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 75 from its children using the parent index.
     m75 = {
-        for field in lookup(local.merged_fields_by_depth, 74, {}):
+        for field in try(local.merged_fields_by_depth["74"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 75, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m76, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m76[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 74 from its children using the parent index.
     m74 = {
-        for field in lookup(local.merged_fields_by_depth, 73, {}):
+        for field in try(local.merged_fields_by_depth["73"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 74, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m75, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m75[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 73 from its children using the parent index.
     m73 = {
-        for field in lookup(local.merged_fields_by_depth, 72, {}):
+        for field in try(local.merged_fields_by_depth["72"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 73, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m74, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m74[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 72 from its children using the parent index.
     m72 = {
-        for field in lookup(local.merged_fields_by_depth, 71, {}):
+        for field in try(local.merged_fields_by_depth["71"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 72, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m73, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m73[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 71 from its children using the parent index.
     m71 = {
-        for field in lookup(local.merged_fields_by_depth, 70, {}):
+        for field in try(local.merged_fields_by_depth["70"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 71, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m72, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m72[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 70 from its children using the parent index.
     m70 = {
-        for field in lookup(local.merged_fields_by_depth, 69, {}):
+        for field in try(local.merged_fields_by_depth["69"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 70, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m71, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m71[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 69 from its children using the parent index.
     m69 = {
-        for field in lookup(local.merged_fields_by_depth, 68, {}):
+        for field in try(local.merged_fields_by_depth["68"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 69, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m70, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m70[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 68 from its children using the parent index.
     m68 = {
-        for field in lookup(local.merged_fields_by_depth, 67, {}):
+        for field in try(local.merged_fields_by_depth["67"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 68, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m69, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m69[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 67 from its children using the parent index.
     m67 = {
-        for field in lookup(local.merged_fields_by_depth, 66, {}):
+        for field in try(local.merged_fields_by_depth["66"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 67, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m68, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m68[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 66 from its children using the parent index.
     m66 = {
-        for field in lookup(local.merged_fields_by_depth, 65, {}):
+        for field in try(local.merged_fields_by_depth["65"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 66, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m67, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m67[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 65 from its children using the parent index.
     m65 = {
-        for field in lookup(local.merged_fields_by_depth, 64, {}):
+        for field in try(local.merged_fields_by_depth["64"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 65, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m66, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m66[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 64 from its children using the parent index.
     m64 = {
-        for field in lookup(local.merged_fields_by_depth, 63, {}):
+        for field in try(local.merged_fields_by_depth["63"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 64, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m65, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m65[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 63 from its children using the parent index.
     m63 = {
-        for field in lookup(local.merged_fields_by_depth, 62, {}):
+        for field in try(local.merged_fields_by_depth["62"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 63, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m64, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m64[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 62 from its children using the parent index.
     m62 = {
-        for field in lookup(local.merged_fields_by_depth, 61, {}):
+        for field in try(local.merged_fields_by_depth["61"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 62, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m63, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m63[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 61 from its children using the parent index.
     m61 = {
-        for field in lookup(local.merged_fields_by_depth, 60, {}):
+        for field in try(local.merged_fields_by_depth["60"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 61, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m62, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m62[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 60 from its children using the parent index.
     m60 = {
-        for field in lookup(local.merged_fields_by_depth, 59, {}):
+        for field in try(local.merged_fields_by_depth["59"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 60, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m61, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m61[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 59 from its children using the parent index.
     m59 = {
-        for field in lookup(local.merged_fields_by_depth, 58, {}):
+        for field in try(local.merged_fields_by_depth["58"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 59, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m60, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m60[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 58 from its children using the parent index.
     m58 = {
-        for field in lookup(local.merged_fields_by_depth, 57, {}):
+        for field in try(local.merged_fields_by_depth["57"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 58, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m59, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m59[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 57 from its children using the parent index.
     m57 = {
-        for field in lookup(local.merged_fields_by_depth, 56, {}):
+        for field in try(local.merged_fields_by_depth["56"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 57, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m58, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m58[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 56 from its children using the parent index.
     m56 = {
-        for field in lookup(local.merged_fields_by_depth, 55, {}):
+        for field in try(local.merged_fields_by_depth["55"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 56, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m57, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m57[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 55 from its children using the parent index.
     m55 = {
-        for field in lookup(local.merged_fields_by_depth, 54, {}):
+        for field in try(local.merged_fields_by_depth["54"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 55, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m56, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m56[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 54 from its children using the parent index.
     m54 = {
-        for field in lookup(local.merged_fields_by_depth, 53, {}):
+        for field in try(local.merged_fields_by_depth["53"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 54, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m55, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m55[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 53 from its children using the parent index.
     m53 = {
-        for field in lookup(local.merged_fields_by_depth, 52, {}):
+        for field in try(local.merged_fields_by_depth["52"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 53, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m54, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m54[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 52 from its children using the parent index.
     m52 = {
-        for field in lookup(local.merged_fields_by_depth, 51, {}):
+        for field in try(local.merged_fields_by_depth["51"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 52, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m53, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m53[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 51 from its children using the parent index.
     m51 = {
-        for field in lookup(local.merged_fields_by_depth, 50, {}):
+        for field in try(local.merged_fields_by_depth["50"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 51, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m52, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m52[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 50 from its children using the parent index.
     m50 = {
-        for field in lookup(local.merged_fields_by_depth, 49, {}):
+        for field in try(local.merged_fields_by_depth["49"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 50, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m51, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m51[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 49 from its children using the parent index.
     m49 = {
-        for field in lookup(local.merged_fields_by_depth, 48, {}):
+        for field in try(local.merged_fields_by_depth["48"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 49, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m50, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m50[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 48 from its children using the parent index.
     m48 = {
-        for field in lookup(local.merged_fields_by_depth, 47, {}):
+        for field in try(local.merged_fields_by_depth["47"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 48, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m49, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m49[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 47 from its children using the parent index.
     m47 = {
-        for field in lookup(local.merged_fields_by_depth, 46, {}):
+        for field in try(local.merged_fields_by_depth["46"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 47, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m48, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m48[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 46 from its children using the parent index.
     m46 = {
-        for field in lookup(local.merged_fields_by_depth, 45, {}):
+        for field in try(local.merged_fields_by_depth["45"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 46, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m47, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m47[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 45 from its children using the parent index.
     m45 = {
-        for field in lookup(local.merged_fields_by_depth, 44, {}):
+        for field in try(local.merged_fields_by_depth["44"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 45, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m46, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m46[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 44 from its children using the parent index.
     m44 = {
-        for field in lookup(local.merged_fields_by_depth, 43, {}):
+        for field in try(local.merged_fields_by_depth["43"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 44, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m45, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m45[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 43 from its children using the parent index.
     m43 = {
-        for field in lookup(local.merged_fields_by_depth, 42, {}):
+        for field in try(local.merged_fields_by_depth["42"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 43, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m44, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m44[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 42 from its children using the parent index.
     m42 = {
-        for field in lookup(local.merged_fields_by_depth, 41, {}):
+        for field in try(local.merged_fields_by_depth["41"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 42, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m43, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m43[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 41 from its children using the parent index.
     m41 = {
-        for field in lookup(local.merged_fields_by_depth, 40, {}):
+        for field in try(local.merged_fields_by_depth["40"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 41, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m42, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m42[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 40 from its children using the parent index.
     m40 = {
-        for field in lookup(local.merged_fields_by_depth, 39, {}):
+        for field in try(local.merged_fields_by_depth["39"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 40, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m41, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m41[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 39 from its children using the parent index.
     m39 = {
-        for field in lookup(local.merged_fields_by_depth, 38, {}):
+        for field in try(local.merged_fields_by_depth["38"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 39, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m40, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m40[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 38 from its children using the parent index.
     m38 = {
-        for field in lookup(local.merged_fields_by_depth, 37, {}):
+        for field in try(local.merged_fields_by_depth["37"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 38, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m39, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m39[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 37 from its children using the parent index.
     m37 = {
-        for field in lookup(local.merged_fields_by_depth, 36, {}):
+        for field in try(local.merged_fields_by_depth["36"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 37, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m38, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m38[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 36 from its children using the parent index.
     m36 = {
-        for field in lookup(local.merged_fields_by_depth, 35, {}):
+        for field in try(local.merged_fields_by_depth["35"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 36, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m37, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m37[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 35 from its children using the parent index.
     m35 = {
-        for field in lookup(local.merged_fields_by_depth, 34, {}):
+        for field in try(local.merged_fields_by_depth["34"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 35, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m36, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m36[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 34 from its children using the parent index.
     m34 = {
-        for field in lookup(local.merged_fields_by_depth, 33, {}):
+        for field in try(local.merged_fields_by_depth["33"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 34, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m35, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m35[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 33 from its children using the parent index.
     m33 = {
-        for field in lookup(local.merged_fields_by_depth, 32, {}):
+        for field in try(local.merged_fields_by_depth["32"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 33, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m34, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m34[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 32 from its children using the parent index.
     m32 = {
-        for field in lookup(local.merged_fields_by_depth, 31, {}):
+        for field in try(local.merged_fields_by_depth["31"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 32, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m33, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m33[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 31 from its children using the parent index.
     m31 = {
-        for field in lookup(local.merged_fields_by_depth, 30, {}):
+        for field in try(local.merged_fields_by_depth["30"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 31, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m32, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m32[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 30 from its children using the parent index.
     m30 = {
-        for field in lookup(local.merged_fields_by_depth, 29, {}):
+        for field in try(local.merged_fields_by_depth["29"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 30, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m31, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m31[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 29 from its children using the parent index.
     m29 = {
-        for field in lookup(local.merged_fields_by_depth, 28, {}):
+        for field in try(local.merged_fields_by_depth["28"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 29, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m30, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m30[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 28 from its children using the parent index.
     m28 = {
-        for field in lookup(local.merged_fields_by_depth, 27, {}):
+        for field in try(local.merged_fields_by_depth["27"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 28, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m29, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m29[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 27 from its children using the parent index.
     m27 = {
-        for field in lookup(local.merged_fields_by_depth, 26, {}):
+        for field in try(local.merged_fields_by_depth["26"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 27, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m28, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m28[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 26 from its children using the parent index.
     m26 = {
-        for field in lookup(local.merged_fields_by_depth, 25, {}):
+        for field in try(local.merged_fields_by_depth["25"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 26, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m27, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m27[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 25 from its children using the parent index.
     m25 = {
-        for field in lookup(local.merged_fields_by_depth, 24, {}):
+        for field in try(local.merged_fields_by_depth["24"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 25, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m26, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m26[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 24 from its children using the parent index.
     m24 = {
-        for field in lookup(local.merged_fields_by_depth, 23, {}):
+        for field in try(local.merged_fields_by_depth["23"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 24, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m25, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m25[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 23 from its children using the parent index.
     m23 = {
-        for field in lookup(local.merged_fields_by_depth, 22, {}):
+        for field in try(local.merged_fields_by_depth["22"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 23, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m24, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m24[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 22 from its children using the parent index.
     m22 = {
-        for field in lookup(local.merged_fields_by_depth, 21, {}):
+        for field in try(local.merged_fields_by_depth["21"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 22, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m23, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m23[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 21 from its children using the parent index.
     m21 = {
-        for field in lookup(local.merged_fields_by_depth, 20, {}):
+        for field in try(local.merged_fields_by_depth["20"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 21, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m22, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m22[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 20 from its children using the parent index.
     m20 = {
-        for field in lookup(local.merged_fields_by_depth, 19, {}):
+        for field in try(local.merged_fields_by_depth["19"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 20, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m21, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m21[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 19 from its children using the parent index.
     m19 = {
-        for field in lookup(local.merged_fields_by_depth, 18, {}):
+        for field in try(local.merged_fields_by_depth["18"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 19, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m20, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m20[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 18 from its children using the parent index.
     m18 = {
-        for field in lookup(local.merged_fields_by_depth, 17, {}):
+        for field in try(local.merged_fields_by_depth["17"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 18, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m19, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m19[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 17 from its children using the parent index.
     m17 = {
-        for field in lookup(local.merged_fields_by_depth, 16, {}):
+        for field in try(local.merged_fields_by_depth["16"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 17, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m18, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m18[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 16 from its children using the parent index.
     m16 = {
-        for field in lookup(local.merged_fields_by_depth, 15, {}):
+        for field in try(local.merged_fields_by_depth["15"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 16, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m17, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m17[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 15 from its children using the parent index.
     m15 = {
-        for field in lookup(local.merged_fields_by_depth, 14, {}):
+        for field in try(local.merged_fields_by_depth["14"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 15, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m16, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m16[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 14 from its children using the parent index.
     m14 = {
-        for field in lookup(local.merged_fields_by_depth, 13, {}):
+        for field in try(local.merged_fields_by_depth["13"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 14, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m15, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m15[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 13 from its children using the parent index.
     m13 = {
-        for field in lookup(local.merged_fields_by_depth, 12, {}):
+        for field in try(local.merged_fields_by_depth["12"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 13, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m14, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m14[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 12 from its children using the parent index.
     m12 = {
-        for field in lookup(local.merged_fields_by_depth, 11, {}):
+        for field in try(local.merged_fields_by_depth["11"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 12, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m13, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m13[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 11 from its children using the parent index.
     m11 = {
-        for field in lookup(local.merged_fields_by_depth, 10, {}):
+        for field in try(local.merged_fields_by_depth["10"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 11, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m12, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m12[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 10 from its children using the parent index.
     m10 = {
-        for field in lookup(local.merged_fields_by_depth, 9, {}):
+        for field in try(local.merged_fields_by_depth["9"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 10, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m11, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m11[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 9 from its children using the parent index.
     m9 = {
-        for field in lookup(local.merged_fields_by_depth, 8, {}):
+        for field in try(local.merged_fields_by_depth["8"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 9, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m10, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m10[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 8 from its children using the parent index.
     m8 = {
-        for field in lookup(local.merged_fields_by_depth, 7, {}):
+        for field in try(local.merged_fields_by_depth["7"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 8, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m9, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m9[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 7 from its children using the parent index.
     m7 = {
-        for field in lookup(local.merged_fields_by_depth, 6, {}):
+        for field in try(local.merged_fields_by_depth["6"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 7, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m8, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m8[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 6 from its children using the parent index.
     m6 = {
-        for field in lookup(local.merged_fields_by_depth, 5, {}):
+        for field in try(local.merged_fields_by_depth["5"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 6, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m7, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m7[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 5 from its children using the parent index.
     m5 = {
-        for field in lookup(local.merged_fields_by_depth, 4, {}):
+        for field in try(local.merged_fields_by_depth["4"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 5, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m6, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m6[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 4 from its children using the parent index.
     m4 = {
-        for field in lookup(local.merged_fields_by_depth, 3, {}):
+        for field in try(local.merged_fields_by_depth["3"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 4, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m5, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m5[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 3 from its children using the parent index.
     m3 = {
-        for field in lookup(local.merged_fields_by_depth, 2, {}):
+        for field in try(local.merged_fields_by_depth["2"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 3, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m4, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m4[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 2 from its children using the parent index.
     m2 = {
-        for field in lookup(local.merged_fields_by_depth, 1, {}):
+        for field in try(local.merged_fields_by_depth["1"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 2, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m3, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m3[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
+    // Rebuild every map at path depth 1 from its children using the parent index.
     m1 = {
-        for field in lookup(local.merged_fields_by_depth, 0, {}):
+        for field in try(local.merged_fields_by_depth["0"], []):
         field.key => {final_val = field.value, sub_val = {
-            for subfield in lookup(local.merged_fields_by_depth, 1, {}):
-            subfield.path[length(subfield.path) - 1] => lookup(local.m2, subfield.key, subfield.value)
-            if slice(subfield.path, 0, length(subfield.path) - 1) == field.path
+            for child in try(local.children_by_parent[field.key], []):
+            child.path[length(child.path) - 1] => try(local.m2[child.key], child.value)
         }}[field.is_final ? "final_val" : "sub_val"]
     }
 }
